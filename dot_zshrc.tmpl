@@ -97,9 +97,8 @@ zstyle ':omz:update' mode disabled
 # Used by the docker plugins in .zsh_plugins.txt (conditional:has_docker)
 # Use command -v: it ignores broken symlinks, unlike $commands[docker]
 has_docker() { command -v docker >/dev/null 2>&1 }
-source ${ZDOTDIR:-~}/.antidote/antidote.zsh
 {{- end }}
-# Mise is loaded here
+source ${ZDOTDIR:-~}/.antidote/antidote.zsh
 antidote load
 
 # dc completion: jump to a parent directory by name
