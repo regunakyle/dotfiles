@@ -34,6 +34,8 @@ pkg install -y \
     zip \
     zsh
 
+chsh -s "$(command -v zsh)"
+
 npm install -g --ignore-scripts @earendil-works/pi-coding-agent
 
 # Key files must be in place before running this

@@ -4,6 +4,10 @@ fpush = push --force-with-lease
 tree = log --graph --abbrev-commit --decorate --format=format:'%C(bold blue)%h%C(reset) - %C(bold cyan)%aD%C(reset) %C(bold green)(%ar)%C(reset)%C(auto)%d%C(reset)%n''          %C(white)%s%C(reset) %C(dim white)- %an%C(reset)'
 # https://stackoverflow.com/a/28502292
 sync = !"f() { \
+  if ! git remote get-url upstream >/dev/null 2>&1; then \
+    echo \"Error: remote 'upstream' not found. Add it with: git remote add upstream <url>\" >&2; \
+    return 1; \
+  fi; \
   if [ -z \"$1\" ]; then \
     echo \"Error: Branch name required. Usage: git sync <branch>\"; \
     return 1; \

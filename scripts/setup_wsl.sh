@@ -55,6 +55,8 @@ pacman -S --noconfirm \
     zsh \
     zstd
 
+chsh -s /bin/zsh
+
 # Setup
 chezmoi init --apply --force regunakyle
 mise install
