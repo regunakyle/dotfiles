@@ -37,5 +37,5 @@ oh-my-posh font install NerdFontsSymbolsOnly
 
 mise install
 
-Write-Host "Installation finished!"
+Write-Host "Installation finished! You should install GUI apps and fonts manually."
 

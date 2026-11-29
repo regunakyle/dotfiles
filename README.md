@@ -26,6 +26,7 @@ Custom [Pi](https://github.com/earendil-works/pi) agent extensions and skills in
 | `load-useful-info.ts` | Extension | Injects the current datetime, OS, and detected Python and Node.js versions as a hidden message on the first turn of a new chat. |
 | `override-docs-section.ts` | Extension | Replaces the built-in `docs` section of the system prompt with custom instructions (read-only Git rule and *ASD-STE100*). |
 | `print-system-prompt.ts` | Extension | Adds a `/system-prompt` command that writes the effective system prompt to `system-prompt.txt` for inspection. |
+| `self-hosted-models.ts` | Extension | Registers a self-hosted [TabbyAPI](https://github.com/theroyallab/tabbyAPI) provider: text and image chat plus a text-only OpenAI Decisions classifier. |
 | `extend-pi` | Skill | Reference workflow for extending or explaining pi. Use together with `override-docs-section.ts`. |
 
 ## Hardware

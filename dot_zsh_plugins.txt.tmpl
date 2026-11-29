@@ -6,14 +6,14 @@ ohmyzsh/ohmyzsh path:lib
 
 romkatv/powerlevel10k kind:fpath
 
-{{- if ne .chezmoi.os "android" }}
+{{- if eq .chezmoi.os "linux" }}
 # Mise is initiated here
 ohmyzsh/ohmyzsh path:plugins/mise
-{{- end }}
-ohmyzsh/ohmyzsh path:plugins/chezmoi
 # Load only when the docker command exists (has_docker is defined in .zshrc)
 ohmyzsh/ohmyzsh path:plugins/docker conditional:has_docker
 ohmyzsh/ohmyzsh path:plugins/docker-compose conditional:has_docker
+{{- end }}
+ohmyzsh/ohmyzsh path:plugins/chezmoi
 ohmyzsh/ohmyzsh path:plugins/fzf
 
 zsh-users/zsh-completions kind:fpath path:src
