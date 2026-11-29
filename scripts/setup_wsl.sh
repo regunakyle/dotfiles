@@ -46,6 +46,7 @@ pacman -S --noconfirm \
     tmux \
     unzip \
     uv \
+    vim \
     wget \
     which \
     xdg-utils \
