@@ -10,9 +10,12 @@ system-prompt.txt
 *
 !.config
 !.pi
-!Documents
 !.gitconfig
+
+!Documents
 !AppData
+!.wslconfig
+!Unlock-BitLockerVolume.ps1
 
 .config/*
 !.config/mise
@@ -23,6 +26,8 @@ system-prompt.txt
 {{- if ne .chezmoi.os "windows" }}
 Documents
 AppData
+.wslconfig
+Unlock-BitLockerVolume.ps1
 {{- end }}
 
 {{- if ne .chezmoi.os "linux" }}
