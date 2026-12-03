@@ -87,7 +87,11 @@ export default function (pi: ExtensionAPI) {
     isNewChat = !hasConversationMessages;
   });
 
-  pi.on("before_agent_start", async () => {
+  pi.on("before_agent_start", async (event) => {
+    // A custom message can also start a run (pi.sendMessage with triggerTurn).
+    // The info belongs to the user's first prompt only, so keep the flag for
+    // that run and wait for a real user prompt.
+    if (event.messageType !== "user") return;
     if (!isNewChat) return;
     // Inject on the first turn only; later turns of this chat must not add it again.
     isNewChat = false;

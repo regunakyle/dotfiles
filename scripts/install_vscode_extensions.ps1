@@ -3,6 +3,7 @@ $extensions = @(
     "charliermarsh.ruff"
     "DavidAnson.vscode-markdownlint"
     "esbenp.prettier-vscode"
+    "github.vscode-pull-request-github"
     "ibm.output-colorizer"
     "mechatroner.rainbow-csv"
     "medo64.render-crlf"

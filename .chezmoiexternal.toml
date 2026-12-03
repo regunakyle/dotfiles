@@ -1,3 +1,9 @@
+[".pi/agent/skills/socratic-tutor"]
+type = "archive"
+url = "https://github.com/janestreet/agent_skills/archive/45a7e47ad18b692e0df94df5619bc38b482f3d51.tar.gz"
+stripComponents = 2
+exact = true
+
 [".tmux.conf"]
 type = "file"
 url = "https://raw.githubusercontent.com/regunakyle/.tmux/refs/heads/override/.tmux.conf"

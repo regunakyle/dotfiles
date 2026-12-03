@@ -7,6 +7,7 @@ extensions=(
     "emeraldwalk.runonsave"
     "esbenp.prettier-vscode"
     "foxundermoon.shell-format"
+    "github.vscode-pull-request-github"
     "mechatroner.rainbow-csv"
     "medo64.render-crlf"
     "Mescius.spreadjs-xlsx-editor"

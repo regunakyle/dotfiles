@@ -31,6 +31,7 @@ pacman -S --noconfirm \
     htop \
     hugo \
     iperf3 \
+    libatomic \
     man-db \
     mise \
     nano \
