@@ -25,6 +25,7 @@ pkg install -y \
     ripgrep \
     rsync \
     sqlite \
+    starship \
     tealdeer \
     tmux \
     traceroute \
@@ -43,7 +44,7 @@ chezmoi init --apply --force regunakyle
 
 git clone --depth=1 https://github.com/mattmc3/antidote.git "$HOME"/.antidote
 
-# Nerd Font (Iosevka Term Slab Mono) for Powerlevel10k
+# Nerd Font (Iosevka Term Slab Mono) for Starship
 font_tmp="$(mktemp -d)"
 curl -fLo "$font_tmp/IosevkaTermSlab.tar.xz" \
     https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/IosevkaTermSlab.tar.xz

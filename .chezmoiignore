@@ -21,6 +21,7 @@ system-prompt.txt
 !.config/mise
 !.config/git
 !.config/rpiv-web-tools
+!.config/starship.toml
 {{- end }}
 
 {{- if ne .chezmoi.os "windows" }}

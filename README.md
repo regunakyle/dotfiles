@@ -8,7 +8,7 @@ This repo targets a **Windows 11 host with an Arch Linux WSL2 guest**.
 
 - **Host OS**: Windows 11
 - **Guest OS**: Arch Linux on WSL2
-- **Shell**: Zsh, with [Antidote](https://github.com/mattmc3/antidote) and [Powerlevel10k](https://github.com/romkatv/powerlevel10k)
+- **Shell**: Zsh, with [Antidote](https://github.com/mattmc3/antidote) and [Starship](https://starship.rs/)
 - **Terminal**: Tmux, with [Oh My Tmux](https://github.com/gpakosz/.tmux) config files
 - **Toolchain**: [Mise](https://mise.jdx.dev/)
 

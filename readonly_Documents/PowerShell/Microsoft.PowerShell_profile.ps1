@@ -25,4 +25,4 @@ function call_pip {
 }
 Set-Alias pip call_pip
 
-oh-my-posh init pwsh --config "$HOME/Documents/Powershell/powerlevel10k_rainbow.omp.json" | Invoke-Expression
+Invoke-Expression (&starship init powershell)

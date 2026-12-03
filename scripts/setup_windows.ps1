@@ -21,6 +21,7 @@ $packages = @(
     "jdx.mise",
     "jftuga.less",
     "okibcn.nano",
+    "Starship.Starship",
     "twpayne.chezmoi"
 )
 
@@ -33,7 +34,6 @@ Install-Module -Name PSFzf -Repository PSGallery -Scope CurrentUser -Force
 
 # Setup Chezmoi
 chezmoi init --apply --force regunakyle
-oh-my-posh font install NerdFontsSymbolsOnly
 
 mise install
 
