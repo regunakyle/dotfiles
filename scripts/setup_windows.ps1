@@ -17,11 +17,21 @@ catch {
 # Install packages
 Write-Host "Installing winget packages..."
 $packages = @(
+    "BurntSushi.ripgrep.MSVC",
+    "dandavison.delta",
+    "EarendilWorks.pi",
+    "FiloSottile.age",
+    "Genymobile.scrcpy",
     "gerardog.gsudo",
     "jdx.mise",
     "jftuga.less",
+    "jqlang.jq",
+    "junegunn.fzf",
+    "MikeFarah.yq",
     "okibcn.nano",
+    "sharkdp.fd",
     "Starship.Starship",
+    "tldr-pages.tlrc",
     "twpayne.chezmoi"
 )
 
@@ -36,6 +46,8 @@ Install-Module -Name PSFzf -Repository PSGallery -Scope CurrentUser -Force
 chezmoi init --apply --force regunakyle
 
 mise install
+
+wsl.exe --install -d archlinux
 
 Write-Host "Installation finished! You should install GUI apps and fonts manually."
 

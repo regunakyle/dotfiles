@@ -131,7 +131,9 @@ $localip\
 $shlvl\
 $shell\
 $sudo\
+{{- if ne .chezmoi.os "android" }}
 $battery\
+{{- end }}
 ($username$hostname[ ](bg:prev_bg))\
 $time\
 $line_break\
@@ -715,6 +717,7 @@ format = '[](fg:sep bg:bg)[ $indicator ](fg:252 bg:bg)'
 disabled = true
 format = '[](fg:sep bg:bg)[ $symbol](fg:32 bg:bg)'
 symbol = '  '
+{{- if ne .chezmoi.os "android" }}
 
 # Battery, shown below 10%, as in Starship's defaults.
 [battery]
@@ -725,6 +728,7 @@ discharging_symbol = '󰂃  '
 unknown_symbol = '󰂑  '
 empty_symbol = '󰂎  '
 display = [{ threshold = 10, style = 'bold fg:160 bg:bg' }]
+{{- end }}
 
 # user@host, shown for root and over SSH.
 [username]
