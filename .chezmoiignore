@@ -15,13 +15,19 @@ system-prompt.txt
 !Documents
 !AppData
 !.wslconfig
+{{- if ne .chassisType "laptop" }}
 !Unlock-BitLockerVolume.ps1
+{{- end }}
 
 .config/*
 !.config/mise
 !.config/git
 !.config/rpiv-web-tools
 !.config/starship.toml
+
+{{- if eq .chassisType "laptop" }}
+AppData/Roaming/obs-studio
+{{- end }}
 {{- end }}
 
 {{- if ne .chezmoi.os "windows" }}
