@@ -1,0 +1,25 @@
+[Unit]
+Description=LiveSync Bridge - Self-hosted LiveSync replicator
+Documentation=https://github.com/vrtmrz/livesync-bridge
+AssertPathExists=/root/.config/livesync-bridge/config.json
+Wants=network-online.target
+After=network-online.target
+
+# Start rate limit belongs in [Unit] on modern systemd.
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=exec
+WorkingDirectory=/root/livesync-bridge
+Environment=LSB_CONFIG=/root/.config/livesync-bridge/config.json
+ExecStart=/bin/deno task run
+Restart=always
+RestartSec=10
+
+# Wait a bit on stop so an in-flight sync isn't killed mid-write.
+KillSignal=SIGTERM
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

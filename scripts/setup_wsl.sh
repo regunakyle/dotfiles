@@ -23,6 +23,7 @@ pacman -S --noconfirm \
     bubblewrap \
     chezmoi \
     curl \
+    deno \
     dive \
     fd \
     fzf \
@@ -71,6 +72,11 @@ systemd=true
 appendWindowsPath=false
 EOF
 
+# Obsidian sync
+git clone https://github.com/vrtmrz/livesync-bridge.git
+mkdir -p pi/obsidian
+cd livesync-bridge && deno install && cd -
+
 # Generate locales
 sed -i 's/^#en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen
 locale-gen
@@ -82,4 +88,4 @@ ln -sf /mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe ~/.local/bi
 git clone --depth=1 https://github.com/mattmc3/antidote.git "$HOME"/.antidote
 
 echo ""
-echo "Installation complete!"
+echo "Installation complete! Reboot the container and setup Obsidian livesync service manually."
