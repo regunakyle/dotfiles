@@ -39,6 +39,8 @@ Unlock-BitLockerVolume.ps1
 
 {{- if ne .chezmoi.os "linux" }}
 .pi/agent/sandbox.json
+.config/livesync-bridge
+livesync-bridge.service
 {{- end }}
 
 {{- if eq .chezmoi.os "android" }}
