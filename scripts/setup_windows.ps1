@@ -19,7 +19,6 @@ Write-Host "Installing winget packages..."
 $packages = @(
     "BurntSushi.ripgrep.MSVC",
     "dandavison.delta",
-    "EarendilWorks.pi",
     "FiloSottile.age",
     "Genymobile.scrcpy",
     "gerardog.gsudo",

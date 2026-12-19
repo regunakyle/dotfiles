@@ -15,7 +15,7 @@ echo "Updating package database..."
 pacman -Syu --noconfirm
 
 echo "Installing packages..."
-pacman -S --noconfirm \
+pacman -S --needed --noconfirm \
     7zip \
     age \
     base-devel \
@@ -43,6 +43,7 @@ pacman -S --noconfirm \
     rsync \
     shellcheck \
     socat \
+    starship \
     tldr \
     traceroute \
     tmux \
