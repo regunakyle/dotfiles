@@ -29,6 +29,7 @@ $packages = @(
     "MikeFarah.yq",
     "okibcn.nano",
     "sharkdp.fd",
+    "SQLite.SQLite"
     "Starship.Starship",
     "tldr-pages.tlrc",
     "twpayne.chezmoi"
