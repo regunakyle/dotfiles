@@ -6,6 +6,7 @@ Set-Alias which gcm
 Set-Alias sudo gsudo
 
 $env:OBSIDIAN_PATH = "$HOME/Documents/Obsidian"
+$Env:POWERSHELL_TELEMETRY_OPTOUT = 1
 
 # fzf bindings
 $env:FZF_DEFAULT_COMMAND = "fd --type f --strip-cwd-prefix --hidden --follow --exclude .git --color always"
