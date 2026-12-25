@@ -43,6 +43,7 @@ pacman -S --needed --noconfirm \
     rsync \
     shellcheck \
     socat \
+    sshfs \
     starship \
     tldr \
     traceroute \
