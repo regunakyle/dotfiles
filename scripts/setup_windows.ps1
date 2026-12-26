@@ -18,14 +18,18 @@ catch {
 Write-Host "Installing winget packages..."
 $packages = @(
     "BurntSushi.ripgrep.MSVC",
+    "charmbracelet.glow",
     "dandavison.delta",
+    "Fastfetch-cli.Fastfetch",
     "FiloSottile.age",
     "Genymobile.scrcpy",
     "gerardog.gsudo",
+    "hpjansson.Chafa",
     "jdx.mise",
     "jftuga.less",
     "jqlang.jq",
     "junegunn.fzf",
+    "libvips.libvips",
     "MikeFarah.yq",
     "okibcn.nano",
     "sharkdp.fd",

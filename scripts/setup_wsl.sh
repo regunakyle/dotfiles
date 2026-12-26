@@ -21,18 +21,22 @@ pacman -S --needed --noconfirm \
     base-devel \
     bind \
     bubblewrap \
+    chafa \
     chezmoi \
     curl \
     deno \
     dive \
+    fastfetch \
     fd \
     fzf \
     git \
     git-delta \
+    glow \
     htop \
     hugo \
     iperf3 \
     libatomic \
+    libvips \
     man-db \
     mise \
     nano \

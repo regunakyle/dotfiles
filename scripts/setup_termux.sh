@@ -10,13 +10,17 @@ echo "Installing packages..."
 pkg install -y \
     7zip \
     age \
+    chafa \
     chezmoi \
     dnsutils \
+    fastfetch \
     fd \
     fzf \
     git \
     git-delta \
+    glow \
     jq \
+    libvips \
     mandoc \
     nmap \
     nodejs-lts \
