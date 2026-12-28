@@ -16,6 +16,7 @@ $extensions = @(
     "ms-vscode-remote.remote-containers"
     "ms-vscode-remote.remote-ssh"
     "ms-vscode-remote.remote-wsl"
+    "oven.bun-vscode"
     "redhat.vscode-xml"
     "redhat.vscode-yaml"
     "ryu1kn.partial-diff"

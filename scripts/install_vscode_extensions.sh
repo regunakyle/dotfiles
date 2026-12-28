@@ -17,6 +17,7 @@ extensions=(
     "ms-toolsai.jupyter"
     "ms-vscode.live-server"
     "mylesmurphy.prettify-ts"
+    "oven.bun-vscode"
     "redhat.vscode-xml"
     "redhat.vscode-yaml"
     "ryu1kn.partial-diff"

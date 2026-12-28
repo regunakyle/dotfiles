@@ -5,17 +5,9 @@ The following CLI tools are installed: `rg`, `fd`, `jq`, `yq`. Use them when nee
 
 ## Sandbox Plugin
 
-A sandbox plugin is installed. Please read the below carefully.
+A sandbox plugin is installed. Only the current directory, `$HOME/.pi` and `/tmp` are allowed for reading and writing.
 
-### Restricted File Permission
-
-Only the current directory, `$HOME/.pi` and `/tmp` are allowed for reading and writing.
-
-### Character Device Files
-
-The plugin relies on Anthropic's sandbox runtime which currently has a bug: it generate a bunch of **character device files** in the **current directory** when run.
-Only you (in the sandbox) can see them. They will disappear once the Pi process is terminated.
-You MUST ignore all character device files in the current directory.
+If you are asked to access Tmux windows: First read $TMUX_TMPDIR, then raise access request with the `sandbox_request_access` tool.
 {{- end -}}
 {{ if eq .isWsl "yes" }}
 

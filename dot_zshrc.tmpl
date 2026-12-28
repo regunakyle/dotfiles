@@ -7,6 +7,9 @@ if [[ -o interactive ]] &&
     [[ "$TERM" != screen* ]] &&
     [[ "$TERM" != tmux* ]] &&
     [[ -z "$TMUX" ]]; then
+{{- if eq .chezmoi.os "linux" }}
+  export TMUX_TMPDIR="$HOME/.tmux"
+{{- end }}
   exec tmux
 fi
 

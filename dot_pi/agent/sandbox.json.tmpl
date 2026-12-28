@@ -1,0 +1,28 @@
+{
+  "enabled": true,
+  "sandboxUserShell": false,
+  "enableAccessRequestTool": true,
+  "network": {
+    "disabled": true,
+    "allowAllUnixSockets": true
+  },
+  "filesystem": {
+    "denyRead": [
+      "~",
+      "/run",
+      "/etc/pacman.d/gnupg",
+      ".env",
+      "*.pem",
+      "*.key"
+    ],
+    "allowRead": [
+      "~/.local/share/mise"
+    ],
+    "allowWrite": [
+      ".",
+      "~/.pi",
+      "/tmp"
+    ],
+    "denyWrite": []
+  }
+}
