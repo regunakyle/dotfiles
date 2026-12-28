@@ -1,8 +1,15 @@
 /**
  * Print System Prompt Extension
  *
- * Registers a `/system-prompt` command that writes the *effective* system prompt
- * to `system-prompt.txt` in the current working directory.
+ * Registers a `/print-system-prompt` command that writes the *effective* system
+ * prompt to `system-prompt.txt` and the tool definitions available to the agent
+ * to `tools.json`, both in the current working directory.
+ *
+ * `tools.json` holds every tool that is active in the run, with its full
+ * declaration (`description`, `parameters`, `promptGuidelines`, `exposure`,
+ * `sourceInfo`, ...). Inactive tools are left out. Active tools whose
+ * declarations a `prepareLoadout` hook hides still count as active, because
+ * the extension API cannot see that hiding.
  *
  * The "effective" prompt includes every `before_agent_start` mutation (for example
  * the docs override from `override-docs-section.ts`). Simply calling
@@ -73,11 +80,14 @@ async function deleteSessionFile(
 
 export default function (pi: ExtensionAPI) {
   pi.registerCommand("print-system-prompt", {
-    description: "Print the current system prompt to system-prompt.txt",
+    description:
+      "Print the current system prompt to system-prompt.txt and the tool definitions to tools.json",
     handler: async (_args, ctx) => {
       const outputPath = join(ctx.cwd, "system-prompt.txt");
+      const toolsOutputPath = join(ctx.cwd, "tools.json");
 
       let captured = "";
+      let toolCount = 0;
       let resolveDone: () => void = () => {};
       const done = new Promise<void>((resolve) => {
         resolveDone = resolve;
@@ -87,7 +97,23 @@ export default function (pi: ExtensionAPI) {
       // reflects their mutations. Abort immediately, before the provider is called.
       const unsubscribeStart = pi.on("agent_start", (_event, agentCtx) => {
         captured = agentCtx.getSystemPrompt();
+
+        // Capture the tool state after before_agent_start mutations, like the prompt.
+        // The active set is what pi declares to the model, so inactive tools are
+        // not part of the agent's tool set. getAllTools() adds the full declaration.
+        const activeTools = new Set(pi.getActiveTools());
+        const tools = pi
+          .getAllTools()
+          .filter((tool) => activeTools.has(tool.name));
+        toolCount = tools.length;
+
         writeFileSync(outputPath, captured, "utf-8");
+        writeFileSync(
+          toolsOutputPath,
+          JSON.stringify({ tools }, null, 2) + "\n",
+          "utf-8",
+        );
+
         agentCtx.abort();
       });
 
@@ -142,12 +168,12 @@ export default function (pi: ExtensionAPI) {
 
             if (failure) {
               freshCtx.ui.notify(
-                `System prompt written to ${outputPath} (${captured.length} chars). New session started, but the previous session could not be deleted (${failure}).`,
+                `System prompt written to ${outputPath} (${captured.length} chars) and ${toolsOutputPath} (${toolCount} tools). New session started, but the previous session could not be deleted (${failure}).`,
                 "warning",
               );
             } else {
               freshCtx.ui.notify(
-                `System prompt written to ${outputPath} (${captured.length} chars). Previous session deleted; new session started.`,
+                `System prompt written to ${outputPath} (${captured.length} chars) and ${toolsOutputPath} (${toolCount} tools). Previous session deleted; new session started.`,
                 "info",
               );
             }
@@ -169,7 +195,7 @@ export default function (pi: ExtensionAPI) {
       }
 
       ctx.ui.notify(
-        `System prompt written to ${outputPath} (${captured.length} chars). The aborted turn is harmless and can be ignored.`,
+        `System prompt written to ${outputPath} (${captured.length} chars) and ${toolsOutputPath} (${toolCount} tools). The aborted turn is harmless and can be ignored.`,
         "info",
       );
     },

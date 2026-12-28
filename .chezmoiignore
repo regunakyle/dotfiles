@@ -5,6 +5,7 @@ scripts
 
 pi-reference
 system-prompt.txt
+tools.json
 
 {{- if eq .chezmoi.os "windows" }}
 *
